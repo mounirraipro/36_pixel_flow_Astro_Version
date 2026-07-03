@@ -1,0 +1,202 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { articles } from "@/data/articles";
+import { externalGames } from "@/data/externalGames";
+import { siteConfig } from "@/data/siteConfig";
+
+const recentPosts = articles.slice(0, 3);
+const homeBentoLeft = externalGames.slice(0, 4);
+const homeBentoRight = externalGames.slice(4, 8);
+const faqItems = [
+  ["What is Pixel Flow?", "Pixel Flow is a free browser color matching puzzle where you send matching pieces along a conveyor to clear pixel blocks."],
+  ["How do you play Pixel Flow?", "Read the target colors, choose matching pieces, preserve open space, and plan the next move before the conveyor gets crowded."],
+  ["Is Pixel Flow free?", "Yes. Pixel Flow is free to play through the Playgama iframe with no download required."],
+  ["Does Pixel Flow work on mobile?", "The site is responsive and the Playgama game is built for browser play on modern phones, tablets, and desktops."],
+  ["Are the related games from Playgama?", "Yes. The related games shown around the iframe use real Playgama titles, thumbnails, and game URLs."],
+];
+
+const homeStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: "Pixel Flow",
+    alternateName: ["Pixel Flow Online", "Pixel Flow Game"],
+    url: siteConfig.siteUrl + "/",
+    image: new URL(siteConfig.defaultOgImage, siteConfig.siteUrl).href,
+    description: siteConfig.description,
+    applicationCategory: "Game",
+    gamePlatform: ["Web browser", "Desktop", "Mobile", "Tablet"],
+    genre: ["Color matching", "Puzzle", "Arcade puzzle"],
+    operatingSystem: "Any modern browser",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    publisher: { "@type": "Organization", name: siteConfig.publisherName, url: siteConfig.siteUrl },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={siteConfig.name} description={siteConfig.description} structuredData={homeStructuredData}>
+  <section class="hero-play">
+    <div class="home-game-lobby">
+      <div class="game-bento-grid game-bento-grid-side" aria-label="Related Playgama games">
+        {homeBentoLeft.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={"/games/" + game.slug + "/"}>
+            <img src={game.thumbnail} alt={game.title + " thumbnail"} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="hero-game">
+        <iframe src="/game/index.html" title="Play Pixel Flow" loading="eager" allow="autoplay; fullscreen *" allowfullscreen></iframe>
+      </div>
+      <div class="game-bento-grid game-bento-grid-side" aria-label="More related Playgama games">
+        {homeBentoRight.map((game, index) => (
+          <a class:list={["game-bento-card", game.accentClass, { "game-bento-card-featured": index === 0 }]} href={"/games/" + game.slug + "/"}>
+            <img src={game.thumbnail} alt={game.title + " thumbnail"} width="640" height="360" loading="lazy" />
+            <div>
+              <span>{game.category}</span>
+              <strong>{game.shortTitle}</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-copy-main">
+        <p class="eyebrow">Instant Playgama play</p>
+        <h1>Pixel Flow</h1>
+        <p>Match colors, time the conveyor, and clear pixel blocks in a bright browser puzzle built for quick sessions and smarter sequencing.</p>
+        <a class="text-link hero-note" href="/how-to-play/">Learn the rules</a>
+      </div>
+      <div class="hero-play-panel">
+        <div class="hero-panel-top">
+          <span>Ready in browser</span>
+          <strong>Start matching colors.</strong>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Full Screen</a>
+          <a class="secondary-action" href="/games/">Related Games</a>
+        </div>
+        <dl class="stat-row">
+          <div><dt>7</dt><dd>Related games</dd></div>
+          <div><dt>Playgama</dt><dd>Source</dd></div>
+          <div><dt>Free</dt><dd>Browser play</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-search-intent">
+    <div class="home-section-head split-head">
+      <div>
+        <p class="eyebrow">Pixel Flow guide</p>
+        <h2>Plan colors before the conveyor fills.</h2>
+      </div>
+      <p>Pixel Flow is simple to understand and satisfying to optimize: read the colors, keep space open, and clear the board without wasting pieces.</p>
+    </div>
+    <div class="process-strip">
+      <article><span>Scan</span><h3>Read target colors</h3><p>Start each round by checking the pixel blocks and finding the colors that matter soonest.</p></article>
+      <article><span>Match</span><h3>Send useful pieces</h3><p>Choose pieces that clear blocks now or set up a known next match.</p></article>
+      <article><span>Space</span><h3>Protect lanes</h3><p>Leaving a lane open gives you room when the next visible color is awkward.</p></article>
+      <article><span>Explore</span><h3>Try related games</h3><p>Use the <a href="/games/">games library</a> for more Playgama color sorting and matching puzzles.</p></article>
+    </div>
+  </section>
+
+  <section class="home-section home-process">
+    <div class="home-section-head split-head">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h3>Color logic in four steps.</h3>
+      </div>
+      <p>Every strong move creates space for the next one.</p>
+    </div>
+    <div class="process-strip">
+      <article><span>01</span><h3>Look</h3><p>Identify grouped colors and blocked lanes.</p></article>
+      <article><span>02</span><h3>Choose</h3><p>Pick the piece that matches the most useful target.</p></article>
+      <article><span>03</span><h3>Clear</h3><p>Remove color blocks and open the board.</p></article>
+      <article><span>04</span><h3>Repeat</h3><p>Recheck the next colors before tapping again.</p></article>
+    </div>
+  </section>
+
+  <section class="home-section home-blog">
+    <div class="blog-editorial">
+      <div class="home-section-head">
+        <p class="eyebrow">From the blog</p>
+        <h3>Sharper color puzzle thinking.</h3>
+        <p>Short reads for better order planning and related game discovery.</p>
+        <a class="text-link" href="/blog/">Browse all articles</a>
+      </div>
+      <div class="blog-board">
+        {recentPosts[0] && (
+          <a class="editorial-card editorial-card-featured" href={"/blog/" + recentPosts[0].slug + "/"}>
+            <span>{recentPosts[0].category}</span>
+            <h3>{recentPosts[0].title}</h3>
+            <p>{recentPosts[0].description}</p>
+            <small>{recentPosts[0].readTime}</small>
+          </a>
+        )}
+        <div class="article-rail">
+          {recentPosts.slice(1).map((post) => (
+            <a class="editorial-card editorial-card-row" href={"/blog/" + post.slug + "/"}>
+              <span>{post.category}</span>
+              <h3>{post.title}</h3>
+              <small>{post.readTime}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-faq">
+    <div class="faq-layout">
+      <div class="faq-cardlet">
+        <p class="eyebrow">FAQ</p>
+        <h3>Quick answers.</h3>
+        <p>Need the short version before playing?</p>
+      </div>
+      <div class="faq-list" data-faq-list>
+        {faqItems.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-cta">
+    <div>
+      <p class="eyebrow">Ready?</p>
+      <h3>Open Pixel Flow and start matching.</h3>
+    </div>
+    <a class="primary-action" href="/play/"><span class="play-triangle"></span>Play Pixel Flow</a>
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll("[data-faq-list]").forEach((list) => {
+        list.querySelectorAll("details").forEach((item) => {
+          item.addEventListener("toggle", () => {
+            if (!item.open) return;
+            list.querySelectorAll("details[open]").forEach((other) => {
+              if (other !== item) other.open = false;
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

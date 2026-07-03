@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Pixel Flow">
+  <rect width="1200" height="630" fill="#07131f"/>
+  <rect x="76" y="76" width="1048" height="478" rx="42" fill="#102235"/>
+  <path d="M150 392c156-210 313-210 470 0 78 104 170 135 276 84" fill="none" stroke="#20b8d8" stroke-width="34" stroke-linecap="round"/>
+  <rect x="160" y="142" width="92" height="92" rx="20" fill="#ff5e4d"/>
+  <rect x="278" y="142" width="92" height="92" rx="20" fill="#f6b63d"/>
+  <rect x="396" y="142" width="92" height="92" rx="20" fill="#23cc88"/>
+  <rect x="514" y="142" width="92" height="92" rx="20" fill="#8b5cf6"/>
+  <text x="680" y="225" fill="#ffffff" font-family="Arial, sans-serif" font-size="82" font-weight="900">Pixel Flow</text>
+  <text x="684" y="300" fill="#b9c8d8" font-family="Arial, sans-serif" font-size="34" font-weight="700">Match colors. Plan the conveyor.</text>
+  <path d="M190 468h540" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+</svg>
